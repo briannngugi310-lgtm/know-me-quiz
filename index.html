@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f4f1ea">
+    <title>Know Me - Friendship Quiz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="#" id="brandLink" aria-label="Know Me home">
+            <span class="brand-mark">KM</span>
+            <span>Know Me</span>
+        </a>
+        <button type="button" class="header-action" id="headerCreateButton">Create a quiz</button>
+    </header>
+
+    <main>
+        <p class="page-message" id="pageMessage" role="status" aria-live="polite" hidden></p>
+        <section class="welcome" id="home">
+            <div class="welcome-copy">
+                <p class="eyebrow">A QUIZ FOR PEOPLE WHO KNOW YOU</p>
+                <h1>How well do your friends <em>really</em> know you?</h1>
+                <p class="intro">
+                    Choose the answers that fit you, then share your quiz. A few honest
+                    questions are often more revealing than a long one.
+                </p>
+                <button type="button" class="primary-button" id="startButton">
+                    Create my quiz
+                    <span aria-hidden="true">&rarr;</span>
+                </button>
+                <p class="hosting-note">Share links work when this page is published on a public website.</p>
+            </div>
+
+            <aside class="preview-card" aria-label="Quiz preview">
+                <div class="preview-top">
+                    <span>QUIZ PREVIEW</span>
+                    <span>01 / 10</span>
+                </div>
+                <p class="preview-question">What is my perfect way to spend a free afternoon?</p>
+                <div class="preview-options">
+                    <span>Reading somewhere quiet</span>
+                    <span>Hanging out with friends</span>
+                    <span>Trying a new place</span>
+                    <span>Watching a film at home</span>
+                </div>
+            </aside>
+        </section>
+
+        <section class="creator" id="creator" aria-labelledby="creatorTitle">
+            <div class="creator-heading">
+                <div>
+                    <p class="eyebrow">QUIZ BUILDER</p>
+                    <h2 id="creatorTitle">Make it yours</h2>
+                </div>
+                <div class="question-counter">
+                    <strong id="questionCount">10</strong>
+                    <span>questions</span>
+                </div>
+            </div>
+
+            <div class="details-card">
+                <div class="field">
+                    <label for="creatorName">Your name</label>
+                    <input type="text" id="creatorName" placeholder="e.g. Alex" autocomplete="name">
+                </div>
+                <div class="field">
+                    <label for="quizTitle">Quiz title</label>
+                    <input type="text" id="quizTitle" placeholder="e.g. The Alex Friendship Test">
+                </div>
+            </div>
+
+            <div class="question-list-heading">
+                <h3>Questions</h3>
+                <button type="button" class="text-button" id="resetQuestionsButton">Reset suggestions</button>
+            </div>
+            <div id="questions" class="questions"></div>
+
+            <div class="builder-actions">
+                <button type="button" class="secondary-button" id="addQuestionButton">
+                    <span aria-hidden="true">+</span> Add a question
+                </button>
+                <button type="button" class="primary-button" id="saveQuizButton">
+                    Save my quiz
+                    <span aria-hidden="true">&rarr;</span>
+                </button>
+            </div>
+
+            <section class="share-panel" id="sharePanel" aria-labelledby="shareTitle" hidden>
+                <div>
+                    <p class="eyebrow" id="shareStatus">READY TO SEND</p>
+                    <h3 id="shareTitle">Your quiz link is ready</h3>
+                    <p>On a hosted site, anyone with the link can take your quiz. The quiz and answer key are included in the link; scores stay on each player's device.</p>
+                    <p class="hosting-warning" id="hostingWarning" hidden>This page is running on your device, so its address will not work for other people. Publish the site on a public web host, then create the quiz link again.</p>
+                </div>
+                <div class="share-link-row">
+                    <input type="url" id="shareLink" readonly aria-label="Shareable quiz link">
+                    <button type="button" class="primary-button" id="copyLinkButton">Copy link</button>
+                </div>
+                <button type="button" class="text-button" id="nativeShareButton" hidden>Share...</button>
+            </section>
+        </section>
+
+        <section class="play-view" id="playView" aria-labelledby="playTitle" hidden>
+            <div class="play-heading">
+                <p class="eyebrow">A FRIENDSHIP QUIZ</p>
+                <h1 id="playTitle"></h1>
+                <p id="playCreator"></p>
+            </div>
+            <div class="play-card" id="playCard">
+                <div class="play-progress">
+                    <span id="playProgressLabel"></span>
+                    <div class="progress-track"><span id="playProgressBar"></span></div>
+                </div>
+                <h2 id="playQuestion"></h2>
+                <div class="play-options" id="playOptions"></div>
+                <p class="play-error" id="playError" role="alert" hidden>Please choose an answer to continue.</p>
+                <div class="play-actions">
+                    <button type="button" class="secondary-button" id="previousQuestionButton">Back</button>
+                    <button type="button" class="primary-button" id="nextQuestionButton">Next <span aria-hidden="true">&rarr;</span></button>
+                </div>
+            </div>
+            <div class="play-result" id="playResult" hidden>
+                <p class="eyebrow">YOUR RESULT</p>
+                <h2 id="resultScore"></h2>
+                <p id="resultMessage"></p>
+                <button type="button" class="primary-button" id="tryAgainButton">Try again</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
